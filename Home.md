@@ -28,6 +28,35 @@ Query {
 }
 ```
 
+```js
+let els = viddyWell.for({
+  pattern: /open/,
+  near: {
+    pattern: 'your account',
+    rightOf: 'blog title',
+    near: 'settings'
+  }
+})
+```
+
+`pattern` is implicit if string/RegExp is the first argument:
+
+```js
+let els = viddyWell.for(/open/, {
+  near: {
+    pattern: 'your account',
+    rightOf: 'blog title',
+    near: 'settings'
+  }
+})
+```
+
+```js
+let els = viddyWell.for(/open/, {
+  near: ['your account', { rightOf: 'blog title', near: 'settings' }]
+})
+```
+
 ## API methods:
 
 - `viddy` methods return a single result, or `undefined`.
