@@ -29,7 +29,7 @@ Query {
 
 More detail in the [index.d.ts](https://github.com/shuckster/viddy/blob/master/index.d.ts) file.
 
-| props         | used for                                                                                 |
+| prop          | used for                                                                                 |
 | ------------- | ---------------------------------------------------------------------------------------- |
 | `pattern`     | Visible innerText to search. If a string, the match will be case-insensitive             |
 | `selector`    | You can use a regular CSS selector instead of `pattern` (but not in conjunction with it) |
