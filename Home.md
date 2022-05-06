@@ -10,7 +10,7 @@ Scroll down for:
 - [API methods](#api-methods)
 - [Installation / Imports](#installation--imports)
 
-## Query specification:
+## Query specification
 
 `viddy` API methods accept objects in the following format:
 
@@ -57,7 +57,7 @@ let els = viddyWell.for(/open/, {
 })
 ```
 
-## API methods:
+## API methods
 
 - `viddy` methods return a single result, or `undefined`.
 - `viddyWell` returns an array of results in order of likeliness.
