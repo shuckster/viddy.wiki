@@ -8,12 +8,6 @@ const { viddyIn, viddyWellIn } = require('viddy/puppeteer')
 
 `viddyIn` will inject the `viddy` API into a [Puppeteer](https://github.com/puppeteer/puppeteer) `page`. Essentially, it just drops the browser-build of `viddy` into the page you want and offers some wrappers around `page.evaluate()` to access the API.
 
-The [test suite](https://github.com/shuckster/viddy/tree/master/tests) uses it, so you can take a look there if you want to see some working examples.
-
-Unlike the core `viddy` API, the Puppeteer methods will _all_ return `Promises`, and with the exception of `.hasContent()` will reject with an error if they fail.
-
-Use `viddyWellIn` to access the array-returning versions. These do not reject, but instead resolve their Promises to empty arrays when they fail.
-
 ```js
 const { viddyIn /*, viddyWellIn */ } = require('viddy/puppeteer')
 
@@ -77,3 +71,9 @@ async(() => {
   await browser.close()
 })()
 ```
+
+The [test suite](https://github.com/shuckster/viddy/tree/master/tests) uses it, so you can take a look there if you want to see some working examples.
+
+Unlike the core `viddy` API, the Puppeteer methods will _all_ return `Promises`, and with the exception of `.hasContent()` will reject with an error if they fail.
+
+Use `viddyWellIn` to access the array-returning versions. These do not reject, but instead resolve their Promises to empty arrays when they fail.
