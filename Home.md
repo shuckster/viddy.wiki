@@ -11,7 +11,7 @@ Scroll down for:
 
 ## Query specification
 
-`viddy` API methods accept objects in the following format:
+`viddy` [API methods](https://github.com/shuckster/viddy/wiki/API-methods) accept objects in the following format:
 
 ```js
 Query {
