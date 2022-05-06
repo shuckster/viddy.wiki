@@ -26,6 +26,8 @@ Nearly all API methods share the same function signature:
 | `viddy.matchText(needle,Query)`   | Searches innerText of query for needle. If needle is a string, all innerText is returned. If needle is a RegExp, the portion of text matching it will be returned. If capture-groups are specified in the RegExp, the full match-array will be returned |
 | `viddy.hasContent(Query)`          | true/false (for both `viddy`/`viddyWell`)                                                                                                                                                                                                               |
 
+(Read about the [Query](https://github.com/shuckster/viddy/wiki#query-specification) spec.)
+
 Note that the `viddy.waitForValue()` and `viddy.matchText()` signatures differ in that a string/RegExp is expected as the first argument, eg:
 
 ```js
@@ -35,5 +37,3 @@ const result = viddy.matchText(/uk/i, { pattern: "Country:" });
 const css = await viddy.waitForValue("uk", "Country:");
 // "select#country"
 ```
-
-Read about how [Query](https://github.com/shuckster/viddy/wiki#query-specification) looks.
