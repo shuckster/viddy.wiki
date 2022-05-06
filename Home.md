@@ -28,6 +28,20 @@ Query {
 }
 ```
 
+More detail in the [index.d.ts](https://github.com/shuckster/viddy/blob/master/index.d.ts) file.
+
+| props         | used for                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| `pattern`     | Visible innerText to search. If a string, the match will be case-insensitive             |
+| `selector`    | You can use a regular CSS selector instead of `pattern` (but not in conjunction with it) |
+| `near`        | Filter elements by how close they are to this one                                        |
+| `above`       | Choose only elements above this one                                                      |
+| `below`       | Choose only elements below this one                                                      |
+| `leftOf`      | Choose only elements to the left of this one                                             |
+| `rightOf`     | Choose only elements to the right of this one                                            |
+| `containedBy` | Choose only elements that are contained within this one                                  |
+| `pickParent`  | Walk up the DOM tree from the result and return the parent that matches this selector    |
+
 ```js
 let els = viddyWell.for({
   pattern: /open/,
