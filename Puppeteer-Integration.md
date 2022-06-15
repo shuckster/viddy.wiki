@@ -47,7 +47,7 @@ async(() => {
   // Or specify an ad-hoc timeout in the Query object:
   await viddy.waitFor(/click here/i, {
     below: 'title',
-    timoutInMs: 1000
+    timeoutInMs: 1000
   })
 
   let result = await viddy.matchText(/\d+\.\d+/, {
