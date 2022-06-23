@@ -64,11 +64,15 @@ let els = viddyWell.for(/open/, {
 })
 ```
 
+Same as above:
+
 ```js
 let els = viddyWell.for(/open/, {
   near: ['your account', { rightOf: 'blog title', near: 'settings' }]
 })
 ```
+
+Notice that the array behaves the same as passing-in arguments to the API.
 
 ## Installation / Imports
 
