@@ -32,7 +32,7 @@ More detail in the [index.d.ts](https://github.com/shuckster/viddy/blob/master/i
 | prop          | used for                                                                                 |
 | ------------- | ---------------------------------------------------------------------------------------- |
 | `pattern`     | Visible innerText to search. If a string, the match will be case-insensitive             |
-| `selector`    | You can use a regular CSS selector instead of `pattern` (but not in conjunction with it) |
+| `selector`    | A regular CSS selector. Can be used to refine a `pattern`, or used instead of one        |
 | `near`        | Filter elements by how close they are to this one                                        |
 | `above`       | Choose only elements above this one                                                      |
 | `below`       | Choose only elements below this one                                                      |
