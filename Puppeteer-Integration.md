@@ -22,7 +22,7 @@ async(() => {
   await viddy.innerText('hello')
   // "hello, world!"
 
-  const sel = await viddy.selectorOf(/click here/i, {
+  const sel = await viddy.for(/click here/i, {
     above: 'title'
   })
 
@@ -62,7 +62,7 @@ async(() => {
 
   // With our powers combined:
   await viddy
-    .selectorOf(/click here/i, { below: 'title' })
+    .for(/click here/i, { below: 'title' })
     .then(sel => page.click(sel))
     .then(() => viddy.waitFor(/\d+\.\d+/, { timeoutInMs: 2000 }))
     .then(sel => viddy.innerText({ selector: sel }))
