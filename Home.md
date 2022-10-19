@@ -42,7 +42,7 @@ More detail in the [index.d.ts](https://github.com/shuckster/viddy/blob/master/i
 | `pickParent`  | Walk up the DOM tree from the result and return the parent that matches this selector    |
 
 ```js
-let els = viddyWell.for({
+let sels = viddyWell.for({
   pattern: /open/,
   near: {
     pattern: 'your account',
@@ -55,7 +55,7 @@ let els = viddyWell.for({
 `pattern` is implicit if string/RegExp is the first argument:
 
 ```js
-let els = viddyWell.for(/open/, {
+let sels = viddyWell.for(/open/, {
   near: {
     pattern: 'your account',
     rightOf: 'blog title',
@@ -67,7 +67,7 @@ let els = viddyWell.for(/open/, {
 Same as above:
 
 ```js
-let els = viddyWell.for(/open/, {
+let sels = viddyWell.for(/open/, {
   near: ['your account', { rightOf: 'blog title', near: 'settings' }]
 })
 ```
