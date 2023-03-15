@@ -27,6 +27,41 @@ Nearly all API methods share the same function signature:
 
 &nbsp;
 
+### 🌳 Methods for branching logic
+
+| method               | returns                                                                           |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `*.when(Query)`      | an object with `exists`, `absent` and `valueOf`. See examples below               |
+| `*.whenCta(Query)`   | as `*.when`, but prefers `button` and `a` (anchor) elements                       |
+| `*.whenInput(Query)` | as `*.when`, but prefers `input` (non-buttons), `select`, and `textarea` elements |
+
+```js
+let result = viddy
+  .when('Country:')
+  .exists((sel) => `found: ${sel}`)
+  .absent(() => 'sorry, not found')
+  .valueOf()
+```
+
+For the Puppeteer integration:
+
+```js
+let result = (await viddy.when('Country:'))
+  .exists((sel) => `found: ${sel}`)
+  .absent(() => 'sorry, not found')
+  .valueOf()
+
+// Or...
+await viddy.when('Country:').then(({ exists, absent }) => {
+  exists((sel) => console.log(`found: ${sel}`))
+  absent(() => console.log('sorry, not found'))
+})
+```
+
+---
+
+&nbsp;
+
 ### 🤞 Methods returning CSS selectors as `Promise<string>` (viddy) or `Promise<string[]>` (viddyWell)
 
 | method                        | returns                                                                                                                                                                                                     |
@@ -58,7 +93,7 @@ Nearly all API methods share the same function signature:
 Note that the `viddy.waitForValue()` and `viddy.matchText()` signatures differ in that a `string`/`RegExp` is expected as the first argument, eg:
 
 ```js
-const result = viddy.matchText(/uk/i, { pattern: 'Country:' })
+const result = viddy.matchText(/uk/i, { near: 'Country:' })
 // "UK"
 
 const css = await viddy.waitForValue('uk', 'Country:')
