@@ -62,7 +62,7 @@ async(() => {
 
   await (await viddy.whenCta('Accept Cookies'))
     .exists(sel => page.click(sel))
-    .valueOf()
+    .absent(() => console.log('cookies already accepted'))
 
   // With our powers combined:
   await viddy
