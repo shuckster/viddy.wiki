@@ -50,7 +50,7 @@ async(() => {
     timeoutInMs: 1000
   })
 
-  let result = await viddy.matchText(/\d+\.\d+/, {
+  let price = await viddy.matchText(/\d+\.\d+/, {
     near: 'again'
   })
 
@@ -59,6 +59,10 @@ async(() => {
   // with capture-groups, the full result-array
   // will be returned. If the pattern is a string,
   // the full innerText will be returned
+
+  await (await viddy.whenCta('Accept Cookies'))
+    .exists(sel => page.click(sel))
+    .valueOf()
 
   // With our powers combined:
   await viddy
