@@ -23,6 +23,29 @@ Nearly all API methods share the same function signature:
 | `*.forCta(Query)`   | as `*.for`, but prefers `button` and `a` (anchor) elements                       |
 | `*.forInput(Query)` | as `*.for`, but prefers `input` (non-buttons), `select`, and `textarea` elements |
 
+```js
+<body>
+  <h1>A Strange Fella</h1>
+  <p>"Munchy-wunching lomticks of toast"</p>
+</body>
+
+viddy.for('lomticks of toast', { near: 'a strange fella' })
+// => 'body p'
+```
+
+```js
+// The following queries are equivalent:
+let sel = viddy.for('lomticks of toast', { near: 'fella' })
+let sel = viddy.for({ pattern: 'lomticks of toast', near: 'fella' })
+```
+
+```js
+// Return an ancestor using `pickParent`:
+viddy.for('text', { pickParent: 'button' })
+// body > button > span with "text"
+//        \__returns the button
+```
+
 ---
 
 &nbsp;
@@ -37,7 +60,7 @@ Nearly all API methods share the same function signature:
 
 ```js
 let result = viddy
-  .when('Country:')
+  .when('a strange fella')
   .exists((sel) => `found: ${sel}`)
   .absent(() => 'sorry, not found')
   .valueOf()
@@ -46,13 +69,13 @@ let result = viddy
 For the Puppeteer integration:
 
 ```js
-let result = (await viddy.when('Country:'))
+let result = (await viddy.when('a strange fella'))
   .exists((sel) => `found: ${sel}`)
   .absent(() => 'sorry, not found')
   .valueOf()
 
 // Or...
-await viddy.when('Country:').then(({ exists, absent }) => {
+await viddy.when('a strange fella').then(({ exists, absent }) => {
   exists((sel) => console.log(`found: ${sel}`))
   absent(() => console.log('sorry, not found'))
 })
