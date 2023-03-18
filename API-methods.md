@@ -94,6 +94,13 @@ await viddy.when('a strange fella').then(({ exists, absent }) => {
 | `*.waitForValue(value,Query)` | Waits for a form `input` (non-buttons), `select`, or `textarea` with the specified value, resolves a Promise with its CSS selector if found                                                                 |
 | `*.waitForDomToIdle(Query)`   | Waits for the DOM to stop updating within 500ms, timing out after 5 seconds. Change these with `{ withinMs: 500, timeoutInMs: 5000 }` options. Unlike the other `waitFor*` methods, this one returns `void` |
 
+```js
+let result = viddy
+  .waitFor('a strange fella')
+  .then((sel) => `found: ${sel}`)
+  .catch(() => 'sorry, not found')
+```
+
 ---
 
 &nbsp;
