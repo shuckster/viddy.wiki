@@ -95,7 +95,7 @@ await viddy.when('a strange fella').then(({ exists, absent }) => {
 | `*.waitForDomToIdle(Query)`   | Waits for the DOM to stop updating within 500ms, timing out after 5 seconds. Change these with `{ withinMs: 500, timeoutInMs: 5000 }` options. Unlike the other `waitFor*` methods, this one returns `void` |
 
 ```js
-let result = viddy
+let result = await viddy
   .waitFor('a strange fella')
   .then((sel) => `found: ${sel}`)
   .catch(() => 'sorry, not found')
