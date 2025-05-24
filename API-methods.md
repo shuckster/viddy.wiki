@@ -66,7 +66,7 @@ let result = viddy
   .valueOf()
 ```
 
-For the Puppeteer integration:
+For the [Puppeteer/PlayWright integrations](https://github.com/shuckster/viddy/wiki/Integrations):
 
 ```js
 let result = (await viddy.when('a strange fella'))
