@@ -4,6 +4,7 @@ Both the Puppeteer and PlayWright integrations are integrated in the same way, b
 
 ```js
 const { viddyIn, viddyWellIn } = require('viddy/puppeteer')
+const { viddyIn, viddyWellIn } = require('viddy/puppeteer')
 
 // ... 
 
