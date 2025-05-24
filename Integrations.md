@@ -14,7 +14,7 @@ const viddy = await viddyIn(page)
 
 The [test suite](https://github.com/shuckster/viddy/tree/master/tests) uses both PlayWright and Puppeteer, so you can take a look there if you want to see some working examples.
 
-Unlike the core `viddy` API, the Puppeteer methods will _all_ return `Promises`, and with the exception of `.hasContent()` will reject with an error if they fail.
+Unlike the core `viddy` API, the integration methods added by `viddyIn`/`viddyWellIn` _all_ return `Promises`, and with the exception of `.hasContent()` will reject with an error if they fail.
 
 Use `viddyWellIn` to access the array-returning versions. These do not reject, but instead resolve their Promises to empty arrays when they fail.
 
