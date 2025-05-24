@@ -3,7 +3,7 @@
 Both the Puppeteer and PlayWright integrations are integrated in the same way, by calling `viddyIn` and/or `viddyWellIn` on a `page` object:
 
 ```js
-const { viddyIn, viddyWellIn } = require('viddy/puppeteer')
+const { viddyIn, viddyWellIn } = require('viddy/playwright')
 const { viddyIn, viddyWellIn } = require('viddy/puppeteer')
 
 // ... 
