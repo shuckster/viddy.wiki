@@ -41,7 +41,7 @@ async(() => {
 
   // ^ Unique selector of the first match in the page
   // Since it returns a selector, you can use it with
-  // other Puppeteer methods like page.click:
+  // other PlayWright methods like page.click:
 
   await page.click(sel)
 
