@@ -9,6 +9,7 @@ const { viddyIn, viddyWellIn } = require('viddy/puppeteer')
 // ... 
 
 const viddy = await viddyIn(page)
+const viddyWell = await viddyWellIn(page)
 ```
 
 `viddyIn` will inject the `viddy` API into a [Puppeteer](https://github.com/puppeteer/puppeteer) or [PlayWright](https://playwright.dev/) `page`. Essentially, it just drops the browser-build of `viddy` into the page you want and offers some wrappers around `page.evaluate()` to access the API.
